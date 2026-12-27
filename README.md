@@ -13,6 +13,7 @@ Everything is built and animated in code: brick models and minifigures in Blende
 
 | File | What it does |
 | --- | --- |
+| `index.html` | Player page with a Stream to device button |
 | `src/textures.py` | Paints the printed faces, shirts and signs |
 | `src/lego.py` | Brick and minifigure modelling kit |
 | `src/world.py` | The cast, bike, props, house and street |

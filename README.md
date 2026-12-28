@@ -1,11 +1,22 @@
 # Lego pizza film
 
-A 721 Studios short film. [Watch or download it here](lego-pizza-film.mp4) (3:46, with sound).
+[![Bob pulls up on his pizza bike](images/bob-arrives.jpg)](https://stinehart.github.io/lego-pizza-film/)
+
+A 721 Studios short film. **[Watch it here](https://stinehart.github.io/lego-pizza-film/)** (3:46, with sound).
 
 - Written and created by Stephen T. Stinehart
 - Art Director and Director: Brian Stinehart
 
 It is a short film in its own right, and a rendering test for a possible larger experimental film.
+
+## Stills
+
+<table>
+<tr><td><img src="images/hula-dancer.jpg" alt="The hula pizza dancer on Bob's bike" width="400"></td><td><img src="images/bob.jpg" alt="Bob takes off his shades" width="400"></td></tr>
+<tr><td><img src="images/martin.jpg" alt="Martin counts his cash" width="400"></td><td><img src="images/amy-walks-by.jpg" alt="Amy walks by" width="400"></td></tr>
+<tr><td><img src="images/pizza-drop.jpg" alt="The pizza lands on the lawn" width="400"></td><td><img src="images/hey-baby.jpg" alt="Bob winks at Amy" width="400"></td></tr>
+<tr><td><img src="images/gobble.jpg" alt="Amy opens wide" width="400"></td><td><img src="images/sunset.jpg" alt="Sunset over the street" width="400"></td></tr>
+</table>
 
 ## How it's made
 

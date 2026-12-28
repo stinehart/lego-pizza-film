@@ -1,22 +1,45 @@
-# Lego pizza film
+<a href="https://stinehart.github.io/lego-pizza-film/"><img src="images/banner.jpg" alt="Lego Pizza Film. Written and Created by Stephen T. Stinehart. Art Director and Director: Brian Stinehart." width="100%"></a>
 
-[![Bob pulls up on his pizza bike](images/bob-arrives.jpg)](https://stinehart.github.io/lego-pizza-film/)
+<h3 align="center"><a href="https://stinehart.github.io/lego-pizza-film/">▶ Watch the film</a> (3:46, with sound)</h3>
 
-A 721 Studios short film. **[Watch it here](https://stinehart.github.io/lego-pizza-film/)** (3:46, with sound).
+A pizza delivery, a perfect hairdo, and a very bad pickup line. *Lego Pizza Film* is an animated 721 Studios short, taken from six handwritten notebook pages to a finished film with voices, music and credits. It is a short film in its own right, and a rendering test for a possible larger experimental film.
 
-- Written and created by Stephen T. Stinehart
-- Art Director and Director: Brian Stinehart
-
-It is a short film in its own right, and a rendering test for a possible larger experimental film.
+- **Written and Created by** Stephen T. Stinehart
+- **Art Director and Director:** Brian Stinehart
 
 ## Stills
 
-<table>
-<tr><td><img src="images/hula-dancer.jpg" alt="The hula pizza dancer on Bob's bike" width="400"></td><td><img src="images/bob.jpg" alt="Bob takes off his shades" width="400"></td></tr>
-<tr><td><img src="images/martin.jpg" alt="Martin counts his cash" width="400"></td><td><img src="images/amy-walks-by.jpg" alt="Amy walks by" width="400"></td></tr>
-<tr><td><img src="images/pizza-drop.jpg" alt="The pizza lands on the lawn" width="400"></td><td><img src="images/hey-baby.jpg" alt="Bob winks at Amy" width="400"></td></tr>
-<tr><td><img src="images/gobble.jpg" alt="Amy opens wide" width="400"></td><td><img src="images/sunset.jpg" alt="Sunset over the street" width="400"></td></tr>
-</table>
+<p align="center">
+<img src="images/bob.jpg" alt="Bob takes off his shades" width="49%">
+<img src="images/hey-baby.jpg" alt="Bob winks at Amy" width="49%">
+<img src="images/hula-dancer.jpg" alt="The hula pizza dancer on Bob's bike" width="32.4%">
+<img src="images/martin.jpg" alt="Martin counts his cash" width="32.4%">
+<img src="images/amy-walks-by.jpg" alt="Amy walks by" width="32.4%">
+<img src="images/pizza-drop.jpg" alt="The pizza lands on the lawn" width="49%">
+<img src="images/gobble.jpg" alt="Amy opens wide" width="49%">
+<img src="images/sunset.jpg" alt="Sunset over the street" width="99%">
+</p>
+
+## Directing the look
+
+The cast changed a lot between the first render and the final film, through rounds of notes from the writer and the director.
+
+| First render | Final cast |
+| --- | --- |
+| ![The cast in the first test render](images/cast-first-render.jpg) | ![The final cast](images/cast-final.jpg) |
+
+- **Bob:** brown spiky hair to match the reference photo, with a bigger name tag and dog tags
+- **Amy:** long, side-parted hair and a new blouse
+- **Martin:** slimmer, back in his black pants, with the shadow that looked like a mustache removed
+- **Pizza box:** wider, and it now lands on the lawn
+
+## Brian Stinehart's role
+
+- **Art direction:** set the all-brick look from reference photos and gave notes on character design, props and lighting
+- **Story editing:** reviewed the script, made the cuts, and helped shape how Amy's blank face is revealed
+- **Directing an AI production:** directed Claude, Anthropic's AI model, which wrote the code that built, animated, voiced and scored the film
+- **Review and revision:** checked test renders and turned the writer's requests into clear changes
+- **Release:** set the credits, and published the film and its source for anyone to watch
 
 ## How it's made
 

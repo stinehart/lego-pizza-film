@@ -41,6 +41,14 @@ The cast changed a lot between the first render and the final film, through roun
 - **Review and revision:** checked test renders and turned the writer's requests into clear changes
 - **Release:** set the credits, and published the film and its source for anyone to watch
 
+### Skills on show
+
+`Creative direction` `Art direction` `Character design notes` `Story editing` `Generative AI production` `AI prompting and direction` `Visual quality review` `Giving and relaying feedback` `Writer collaboration` `Credits and release` `Digital publishing`
+
+### Tools behind the film
+
+`Claude Code` `Blender` `Python` `FFmpeg` `Kokoro voices` `HTML video` `GitHub Pages`
+
 ## How it's made
 
 Everything is built and animated in code: brick models and minifigures in Blender (Cycles), 12 poses a second like stop-motion, with voices, music and sound effects synthesized for the film.

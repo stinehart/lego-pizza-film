@@ -35,6 +35,8 @@ The cast changed a lot between the first render and the final film, through roun
 
 ## Brian Stinehart's role
 
+Brian is a robotics specialist, trained artist and teacher with a BFA in Illustration. [More about Brian](https://github.com/stinehart/roby-space-game/blob/main/docs/brian-stinehart.md)
+
 - **Art direction:** set the all-brick look from reference photos and gave notes on character design, props and lighting
 - **Story editing:** reviewed the script, made the cuts, and helped shape how Amy's blank face is revealed
 - **Directing an AI production:** directed Claude, Anthropic's AI model, which wrote the code that built, animated, voiced and scored the film
@@ -43,7 +45,7 @@ The cast changed a lot between the first render and the final film, through roun
 
 ### Skills on show
 
-`Creative direction` `Art direction` `Character design notes` `Story editing` `Generative AI production` `AI prompting and direction` `Visual quality review` `Giving and relaying feedback` `Writer collaboration` `Credits and release` `Digital publishing`
+`Creative direction` `Art direction` `Character design notes` `Story editing` `Generative AI production` `Prompt writing` `Visual quality review` `Giving and relaying feedback` `Writer collaboration` `Credits and release` `Digital publishing`
 
 ### Tools behind the film
 

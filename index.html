@@ -19,8 +19,8 @@ body::before{left:0}body::after{right:0}
 header{padding:20px 24px 14px;text-align:center;font:44px/1 Lilita,system-ui,sans-serif}
 header span,#cast span,h2{background:linear-gradient(#fff0b8,#f0b93a 48%,#a86c12 54%,#ffd978);-webkit-background-clip:text;background-clip:text;color:transparent}
 .page{max-width:1180px;margin:0 auto;padding:0 28px 40px}
-.house{position:relative;clip-path:inset(-60px -100vw 0);margin:0 -28px;padding:0 28px 7.5%}
-.screen{position:relative}
+.house{position:relative;display:flow-root;clip-path:inset(-60px -100vw 0);width:min(100% + 56px,max(420px,(100vh - 100px)*1.62));margin-left:50%;transform:translateX(-50%);padding:0 28px}
+.screen{position:relative;margin-bottom:7.5%}
 video{display:block;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 0 60px #ffdca01a}
 #seats{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;transform:translateY(20%);pointer-events:none;transition:transform 1.2s ease-in,opacity 1.2s;-webkit-mask:linear-gradient(#000 45%,transparent 82%);mask:linear-gradient(#000 45%,transparent 82%);filter:brightness(.7)}
 .playing #seats{transform:translateY(100%);opacity:0}
@@ -55,7 +55,7 @@ footer::after{width:30%;right:auto;background:linear-gradient(90deg,transparent,
 .logo721{display:block;width:210px;height:auto;margin:0 auto;overflow:visible}
 .flame{transform-box:fill-box;transform-origin:50% 0;animation:flame .22s ease-in-out infinite alternate}
 @keyframes flame{from{transform:scaleY(.8)}to{transform:scaleY(1.18)}}
-@media(max-width:700px){.page{padding:0 14px 30px}.house{margin:0 -14px;padding:0 10px 9%}header{font-size:36px;padding:14px}h1{font-size:24px}#play{top:42%}}
+@media(max-width:700px){.page{padding:0 14px 30px}.house{width:min(100% + 28px,max(420px,(100vh - 100px)*1.62));padding:0 10px}.screen{margin-bottom:9%}header{font-size:36px;padding:14px}h1{font-size:24px}#play{top:42%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}footer::after{display:none}}
 [hidden]{display:none!important}
 </style>

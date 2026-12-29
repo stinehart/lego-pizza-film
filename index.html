@@ -132,16 +132,31 @@ function openPlayer() { if (!inPlayer()) try { v.webkitEnterFullscreen(); } catc
 
 // Some apps hold that player upright, so while the window is upright it gets a copy of the film that is already
 // turned. Whenever the window turns with the phone, or the film goes to a TV, the normal film takes over.
-let file = '', resume = 0, refused = false;
+let file = '', resume = 0, refused = false, swapping = false, pausedAt = 0;
 function fit() {
   const upright = matchMedia('(orientation:portrait)').matches && !refused &&
     !v.webkitCurrentPlaybackTargetIsWireless && v.webkitPresentationMode !== 'picture-in-picture';
   const want = upright ? 'lego-pizza-film-turned.mp4' : 'lego-pizza-film.mp4';
   if (want === file) return;
-  const going = !v.paused, at = going ? v.currentTime : resume;
-  file = want; v.src = want;
-  if (at) v.addEventListener('loadedmetadata', () => { if (file === want && going) v.currentTime = at; }, { once: true });
-  if (going) v.play().catch(() => {});
+  const watching = $('house').classList.contains('playing');
+  const going = watching && (swapping || !v.paused || performance.now() - pausedAt < 700);
+  const at = !watching ? 0 : swapping ? swapping.at : v.currentTime;
+  file = want;
+  if (going) { swapping = { at }; v.setAttribute('playsinline', ''); }
+  v.src = want;
+  if (at) v.addEventListener('loadedmetadata', () => { if (file === want) v.currentTime = at; }, { once: true });
+  if (going) carryOn(swapping);
+}
+// Changing copies stops the film, and the iPhone's player can pause it once more, so press play until it really runs
+function carryOn(swap) {
+  let tries = 0;
+  const push = () => {
+    if (swapping !== swap) return;
+    if ((!v.paused && !v.seeking && v.currentTime > swap.at + .4) || ++tries > 40) { swapping = false; return; }
+    if (v.paused) v.play().catch(() => {});
+    setTimeout(push, 200);
+  };
+  push();
 }
 if (apple) {
   v.removeAttribute('playsinline');                    // so play() opens the iPhone's own player
@@ -149,11 +164,17 @@ if (apple) {
   matchMedia('(orientation:portrait)').addEventListener('change', fit);
   v.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', fit);
   v.addEventListener('webkitpresentationmodechanged', fit);
+  v.addEventListener('pause', () => { pausedAt = performance.now(); });
   v.addEventListener('webkitendfullscreen', () => setTimeout(() => {
+    if (swapping) {                                    // the player closed itself, so reopen it or fill the page
+      openPlayer();
+      setTimeout(() => { if (!inPlayer()) root.classList.add('wide'); }, 300);
+      return;
+    }
     if (inPlayer() || root.classList.contains('wide') || v.webkitPresentationMode === 'picture-in-picture') return;
     resume = v.ended ? 0 : v.currentTime;              // back to the seats and the coin, ready to carry on
-    v.pause(); file = ''; fit();
-    $('house').classList.remove('playing'); v.controls = false;
+    v.pause(); $('house').classList.remove('playing'); v.controls = false;
+    v.removeAttribute('playsinline'); file = ''; fit();
   }, 400));
 }
 function narrow() {

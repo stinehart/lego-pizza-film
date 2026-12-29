@@ -132,9 +132,9 @@ function openPlayer() { if (!inPlayer()) try { v.webkitEnterFullscreen(); } catc
 
 // Some apps hold that player upright, so while the window is upright it gets a copy of the film that is already
 // turned. Whenever the window turns with the phone, or the film goes to a TV, the normal film takes over.
-let file = '', resume = 0, refused = false, swapping = false, pausedAt = 0;
+let file = '', resume = 0, refused = false, swapping = false, pausedAt = 0, tv = false;
 function fit() {
-  const upright = matchMedia('(orientation:portrait)').matches && !refused &&
+  const upright = matchMedia('(orientation:portrait)').matches && !refused && !tv &&
     !v.webkitCurrentPlaybackTargetIsWireless && v.webkitPresentationMode !== 'picture-in-picture';
   const want = upright ? 'lego-pizza-film-turned.mp4' : 'lego-pizza-film.mp4';
   if (want === file) return;
@@ -162,7 +162,6 @@ if (apple) {
   v.removeAttribute('playsinline');                    // so play() opens the iPhone's own player
   fit();
   matchMedia('(orientation:portrait)').addEventListener('change', fit);
-  v.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', fit);
   v.addEventListener('webkitpresentationmodechanged', fit);
   v.addEventListener('pause', () => { pausedAt = performance.now(); });
   v.addEventListener('webkitendfullscreen', () => setTimeout(() => {
@@ -172,10 +171,13 @@ if (apple) {
       return;
     }
     if (inPlayer() || root.classList.contains('wide') || v.webkitPresentationMode === 'picture-in-picture') return;
-    resume = v.ended ? 0 : v.currentTime;              // back to the seats and the coin, ready to carry on
-    v.pause(); $('house').classList.remove('playing'); v.controls = false;
-    v.removeAttribute('playsinline'); file = ''; fit();
+    back();
   }, 400));
+}
+function back() {                                      // to the seats and the coin, ready to carry on
+  resume = v.ended ? 0 : v.currentTime;
+  v.pause(); $('house').classList.remove('playing'); v.controls = false;
+  v.removeAttribute('playsinline'); file = ''; tv = false; fit();
 }
 function narrow() {
   if (inPlayer()) v.webkitExitFullscreen();
@@ -183,6 +185,7 @@ function narrow() {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 async function wide() {
+  if (v.webkitCurrentPlaybackTargetIsWireless) return;   // it is already on the TV
   if (apple) {
     if (resume) { const at = resume; resume = 0; v.addEventListener('playing', () => { v.currentTime = at; }, { once: true }); }
     openPlayer();
@@ -217,7 +220,7 @@ function hint() {
 new MutationObserver(() => { hintDone = false; hint(); setTimeout(hint, 700); }).observe(root, { attributes: true, attributeFilter: ['class'] });
 addEventListener('resize', hint);
 $('hint').onclick = () => { hintDone = true; hint(); };
-$('play').onclick = () => { v.play().catch(start); wide(); };
+$('play').onclick = () => { if (tv && !v.webkitCurrentPlaybackTargetIsWireless) { tv = false; fit(); } v.play().catch(start); wide(); };
 
 let session = null, player = null;          // set while the Cast connection is in use
 
@@ -267,12 +270,30 @@ if (location.protocol === 'https:') {
 }
 
 // 2. The browser's own remote playback: used when the page is opened as a file.
-if (v.remote) {
+const airplay = 'webkitShowPlaybackTargetPicker' in v;
+if (airplay) {
+  // 3. iPhone, iPad and Mac Safari: Apple's own AirPlay list
+  v.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => {
+    const on = v.webkitCurrentPlaybackTargetIsWireless;
+    show(on, 'your TV');
+    if (on) {
+      v.setAttribute('playsinline', '');
+      if (apple) fit();
+      v.play().catch(() => { $('say').textContent = 'Connected. Tap the coin to start the film on your TV.'; });
+    } else if (apple) { if (inPlayer()) fit(); else back(); }
+  });
+} else if (v.remote) {
   v.remote.onconnect = () => { show(true); v.play(); };
   v.remote.ondisconnect = () => show(false);
 }
 
 $('cast').onclick = async () => {
+  if (airplay) {
+    if (apple && !$('house').classList.contains('playing')) { tv = true; fit(); }   // a TV needs the normal copy
+    v.webkitShowPlaybackTargetPicker();
+    if (!v.webkitCurrentPlaybackTargetIsWireless) $('say').textContent = 'Pick your TV from the list. Not there? Turn on Wi-Fi, join the same network as your TV, and check that the TV is on with AirPlay turned on.';
+    return;
+  }
   $('say').textContent = 'Looking for devices…';
   const wasOn = $('cast').classList.contains('on');
   try {
@@ -284,7 +305,8 @@ $('cast').onclick = async () => {
     if (!wasOn && !$('cast').classList.contains('on')) $('say').textContent = 'Connecting…';
   } catch (e) {
     // Chrome reports "cancelled" and "nothing found" the same way, so always show the other route
-    $('say').textContent = 'Device not listed? ' + MENU;
+    $('say').textContent = phone ? 'No device connected. Check that your TV is on, works with Google Cast, and is on the same Wi-Fi as this phone.'
+      : 'Device not listed? ' + MENU;
   }
 };
 </script>

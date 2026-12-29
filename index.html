@@ -45,7 +45,7 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#000;box-shadow:0 0 
 @media(orientation:portrait){#hint{--x:-14px;--y:0}#hint .side{display:block}#hint .up{display:none}}
 #lvh{position:absolute;top:0;width:0;height:100vh;height:100lvh;visibility:hidden}
 #close{display:none}
-.wide #close{display:block;position:absolute;top:12px;left:12px;width:48px;height:48px;border:0;border-radius:50%;background:#000a;color:#fff;font:26px/48px system-ui,sans-serif;padding:0;cursor:pointer}
+.wide #close{display:block;position:absolute;top:10px;left:calc(50% - 24px);width:48px;height:48px;border:0;border-radius:50%;background:#000a;color:#fff;font:26px/48px system-ui,sans-serif;padding:0;cursor:pointer}
 h1{font-size:28px;line-height:1.3;margin:14px 0 4px;text-align:center}
 .about{text-align:center;color:#b9ae9c;font-size:16px}.about p{margin:0 0 4px}
 h2{font:28px/1.2 Lilita,system-ui,sans-serif;margin:52px 0 18px;text-align:center}
@@ -121,15 +121,58 @@ const start = () => { $('house').classList.add('playing'); v.controls = true; };
 v.addEventListener('play', start);
 v.addEventListener('ended', () => { $('house').classList.remove('playing'); v.controls = false; narrow(); });
 
-// Full screen, sideways on phones. Android browsers can turn the screen; iPhones let a page do neither
-// (no requestFullscreen, no orientation lock), so there the page itself fills the window and turns the picture.
+// Full screen, sideways on phones. Android browsers can turn the screen. iPhones have no requestFullscreen or
+// orientation lock for pages, but their own video player covers everything, app and browser bars included.
+// Where even that is missing, the page fills its window and turns the picture itself.
 const root = document.documentElement, phone = matchMedia('(pointer:coarse)').matches;
 const canTurn = !!(v.requestFullscreen && screen.orientation && screen.orientation.lock);
+const apple = phone && !canTurn && 'webkitEnterFullscreen' in v;
+const inPlayer = () => v.webkitDisplayingFullscreen;
+function openPlayer() { if (!inPlayer()) try { v.webkitEnterFullscreen(); } catch (e) { /* not ready yet */ } }
+
+// Some apps hold that player upright, so while the window is upright it gets a copy of the film that is already
+// turned. Whenever the window turns with the phone, or the film goes to a TV, the normal film takes over.
+let file = '', resume = 0, refused = false;
+function fit() {
+  const upright = matchMedia('(orientation:portrait)').matches && !refused &&
+    !v.webkitCurrentPlaybackTargetIsWireless && v.webkitPresentationMode !== 'picture-in-picture';
+  const want = upright ? 'lego-pizza-film-turned.mp4' : 'lego-pizza-film.mp4';
+  if (want === file) return;
+  const going = !v.paused, at = going ? v.currentTime : resume;
+  file = want; v.src = want;
+  if (at) v.addEventListener('loadedmetadata', () => { if (file === want && going) v.currentTime = at; }, { once: true });
+  if (going) v.play().catch(() => {});
+}
+if (apple) {
+  v.removeAttribute('playsinline');                    // so play() opens the iPhone's own player
+  fit();
+  matchMedia('(orientation:portrait)').addEventListener('change', fit);
+  v.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', fit);
+  v.addEventListener('webkitpresentationmodechanged', fit);
+  v.addEventListener('webkitendfullscreen', () => setTimeout(() => {
+    if (inPlayer() || root.classList.contains('wide') || v.webkitPresentationMode === 'picture-in-picture') return;
+    resume = v.ended ? 0 : v.currentTime;              // back to the seats and the coin, ready to carry on
+    v.pause(); file = ''; fit();
+    $('house').classList.remove('playing'); v.controls = false;
+  }, 400));
+}
 function narrow() {
+  if (inPlayer()) v.webkitExitFullscreen();
   root.classList.remove('wide');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 async function wide() {
+  if (apple) {
+    if (resume) { const at = resume; resume = 0; v.addEventListener('playing', () => { v.currentTime = at; }, { once: true }); }
+    openPlayer();
+    let left = false;
+    v.addEventListener('webkitendfullscreen', () => left = true, { once: true });
+    v.addEventListener('playing', () => {
+      setTimeout(() => { if (!left) openPlayer(); }, 500);
+      setTimeout(() => { if (!left && !inPlayer() && !v.paused) { refused = true; v.setAttribute('playsinline', ''); root.classList.add('wide'); fit(); } }, 1500);
+    }, { once: true });
+    return;
+  }
   if (phone && !canTurn) return root.classList.add('wide');
   try { await v.requestFullscreen(); } catch (e) { if (phone) root.classList.add('wide'); return; }
   if (!phone) return;

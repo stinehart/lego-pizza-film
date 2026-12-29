@@ -1,6 +1,6 @@
-<a href="https://stinehart.github.io/lego-pizza-film/"><img src="images/banner.jpg" alt="Lego Pizza Film. Written and Created by Stephen T. Stinehart. Art Director and Director: Brian Stinehart." width="100%"></a>
+<a href="https://stinehart.github.io/play/"><img src="images/banner.jpg" alt="Lego Pizza Film. Written and Created by Stephen T. Stinehart. Art Director and Director: Brian Stinehart." width="100%"></a>
 
-<h3 align="center"><a href="https://stinehart.github.io/lego-pizza-film/">▶ Watch the film</a> (3:46, with sound)</h3>
+<h3 align="center"><a href="https://stinehart.github.io/play/">▶ Watch the film</a> (3:46, with sound)</h3>
 
 A pizza delivery, a perfect hairdo, and a very bad pickup line. *Lego Pizza Film* is an animated 721 Studios short, taken from six handwritten notebook pages to a finished film with voices, music and credits. It is a short film in its own right, and a rendering test for a possible larger experimental film.
 
